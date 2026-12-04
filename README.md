@@ -37,12 +37,3 @@ may be appropriate.
 [rst]: http://docutils.sourceforge.net/rst.html
 [md]: https://tools.ietf.org/html/rfc7764#section-3.5 "CommonMark variant"
 [md use]: https://packaging.python.org/specifications/core-metadata/#description-content-type-optional
-
-## Example Usage
-
-```bash
-# Install the package
-pip install sampleproject
-
-# Example of basic usage
-python -c "import sample; print(sample.__version__)"
