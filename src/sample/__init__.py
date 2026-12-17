@@ -1,3 +1,6 @@
+"""Sample module for demonstration purposes."""
+
+
 def main():
-    """Entry point for the application script"""
+    """Execute the main program."""
     print("Call your main application code here")

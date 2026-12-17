@@ -22,6 +22,7 @@ nox.options.needs_version = ">= 2024.3.2"
 
 @nox.session
 def lint(session):
+    """Run flake8 linter against the codebase."""
     session.install("flake8")
     session.run(
         "flake8", "--exclude", ".nox,*.egg,build,data",
@@ -31,6 +32,7 @@ def lint(session):
 
 @nox.session
 def build_and_check_dists(session):
+    """Build distributions and check them with check-manifest and twine."""
     session.install("build", "check-manifest >= 0.42", "twine")
     # If your project uses README.rst, uncomment the following:
     # session.install("readme_renderer")
@@ -45,8 +47,14 @@ def tests(session):
     session.install("pytest")
     build_and_check_dists(session)
 
-    generated_files = os.listdir("dist/")
-    generated_sdist = os.path.join("dist/", generated_files[1])
+    dist_dir = "dist/"
+    generated_files = os.listdir(dist_dir)
+    sdist_files = [f for f in generated_files if f.endswith((".tar.gz", ".zip"))]
+
+    if not sdist_files:
+        raise FileNotFoundError("No source distribution found in 'dist/'")
+
+    generated_sdist = os.path.join(dist_dir, sdist_files[0])
 
     session.install(generated_sdist)
 
